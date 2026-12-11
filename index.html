@@ -1248,7 +1248,12 @@
       @media (max-width: 600px) {
         .topbar-inner {
           padding: 10px 16px;
-          gap: 12px;
+          gap: 10px;
+          flex-wrap: wrap;
+        }
+        .topbar-actions {
+          flex-wrap: wrap;
+          gap: 8px;
         }
         .container {
           padding: 16px;
@@ -1261,6 +1266,7 @@
         }
         .btn {
           min-height: 44px;
+          padding: 8px 12px;
         }
         .story-panel {
           padding: 18px 16px;
@@ -1462,9 +1468,405 @@
           display: none !important;
         }
       }
+
+      /* Google Login Gate Page */
+      #authGate[hidden],
+      #appShell[hidden] {
+        display: none !important;
+      }
+
+      .auth-gate {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 24px;
+      }
+
+      .auth-topbar {
+        max-width: 1120px;
+        width: 100%;
+        margin: 0 auto;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+      }
+
+      .auth-brand {
+        font-family: var(--font-display);
+        font-size: 20px;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        color: var(--navy);
+        text-decoration: none;
+        white-space: nowrap;
+      }
+
+      .auth-theme-btn {
+        background: var(--surface);
+        color: var(--navy);
+        border: 1px solid var(--border-strong);
+        min-height: 40px;
+        padding: 8px 12px;
+        border-radius: var(--radius-sm);
+        cursor: pointer;
+        font-size: 15px;
+      }
+
+      .auth-shell {
+        max-width: 1120px;
+        width: 100%;
+        margin: 32px auto;
+        display: grid;
+        grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+        gap: 48px;
+        align-items: center;
+      }
+
+      .auth-intro {
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+      }
+
+      .auth-kicker {
+        font-family: var(--font-mono);
+        font-size: 12.5px;
+        font-weight: 600;
+        color: var(--indigo);
+        letter-spacing: 0.02em;
+      }
+
+      html.dark .auth-kicker {
+        color: #93c5fd;
+      }
+
+      .auth-headline {
+        font-family: var(--font-display);
+        font-size: clamp(2rem, 3.6vw, 3rem);
+        font-weight: 700;
+        line-height: 1.12;
+        letter-spacing: -0.025em;
+        color: var(--navy);
+        text-wrap: balance;
+      }
+
+      .auth-lead {
+        margin: 0;
+        font-size: 16px;
+        line-height: 1.6;
+        color: var(--text-secondary);
+        max-width: 56ch;
+      }
+
+      .auth-highlights {
+        margin: 8px 0 0 0;
+        padding: 0;
+        list-style: none;
+        display: grid;
+        gap: 12px;
+        border-top: 1px solid var(--border);
+        padding-top: 18px;
+      }
+
+      .auth-highlights li {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        gap: 8px;
+        font-size: 14px;
+        color: var(--text-secondary);
+      }
+
+      .auth-highlights strong {
+        font-family: var(--font-display);
+        color: var(--navy);
+        font-weight: 600;
+      }
+
+      .auth-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-lg);
+        padding: 32px 28px;
+        box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+      }
+
+      html.dark .auth-card {
+        background: rgba(17, 24, 39, 0.96);
+        border-color: #334155;
+        box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45);
+      }
+
+      .auth-card-title {
+        font-family: var(--font-display);
+        font-size: 22px;
+        font-weight: 700;
+        color: var(--navy);
+      }
+
+      .auth-card-sub {
+        margin: 4px 0 0 0;
+        font-size: 14px;
+        color: var(--text-secondary);
+      }
+
+      .auth-checking {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 18px 0;
+        font-size: 14px;
+        color: var(--text-secondary);
+      }
+
+      .auth-spinner {
+        width: 18px;
+        height: 18px;
+        border: 2px solid var(--border-strong);
+        border-top-color: var(--indigo);
+        border-radius: 50%;
+        animation: spinRotate 0.7s linear infinite;
+        flex-shrink: 0;
+      }
+
+      .google-btn {
+        width: 100%;
+        min-height: 46px;
+        padding: 11px 18px;
+        border-radius: var(--radius-sm);
+        border: 1px solid var(--border-strong);
+        background: #ffffff;
+        color: #0f172a;
+        font-family: var(--font-display);
+        font-size: 14.5px;
+        font-weight: 600;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        cursor: pointer;
+        box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
+        transition: background-color 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease, transform 0.14s ease;
+      }
+
+      .google-btn:hover:not(:disabled) {
+        background-color: #f8fafc;
+        border-color: #94a3b8;
+        box-shadow: 0 6px 16px rgba(15, 23, 42, 0.10);
+        transform: translateY(-1px);
+      }
+
+      .google-btn:active:not(:disabled) {
+        transform: scale(0.985);
+      }
+
+      .google-btn:disabled {
+        opacity: 0.72;
+        cursor: wait;
+      }
+
+      .google-btn .btn-spinner {
+        border-color: rgba(15, 23, 42, 0.2);
+        border-top-color: var(--indigo);
+      }
+
+      .google-btn.is-loading .google-icon {
+        display: none;
+      }
+
+      html.dark .google-btn {
+        background: #1f2937;
+        color: #f8fafc;
+        border-color: #475569;
+      }
+
+      html.dark .google-btn:hover:not(:disabled) {
+        background: #334155;
+      }
+
+      html.dark .google-btn .btn-spinner {
+        border-color: rgba(255, 255, 255, 0.25);
+        border-top-color: #ffffff;
+      }
+
+      .auth-error {
+        padding: 12px 14px;
+        border-radius: var(--radius-sm);
+        background: var(--risk-tint);
+        border: 1px solid #fecaca;
+        color: var(--risk-dark);
+        font-size: 13px;
+        line-height: 1.45;
+      }
+
+      html.dark .auth-error {
+        border-color: #991b1b;
+        color: #fecaca;
+      }
+
+      .auth-note {
+        margin: 0;
+        padding-top: 14px;
+        border-top: 1px solid var(--border);
+        font-size: 12.5px;
+        color: var(--text-muted);
+        line-height: 1.5;
+      }
+
+      .auth-footer {
+        max-width: 1120px;
+        width: 100%;
+        margin: 0 auto;
+        padding-top: 16px;
+        border-top: 1px solid var(--border);
+        font-size: 12.5px;
+        color: var(--text-muted);
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 8px;
+      }
+
+      /* Signed-in User Indicator in Topbar */
+      .auth-user-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        color: rgba(255, 255, 255, 0.95);
+        font-size: 13px;
+        font-weight: 500;
+        white-space: nowrap;
+      }
+
+      .auth-avatar {
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 1px solid rgba(255, 255, 255, 0.5);
+        flex-shrink: 0;
+      }
+
+      .auth-avatar-fallback {
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.22);
+        color: #ffffff;
+        font-family: var(--font-display);
+        font-size: 12px;
+        font-weight: 700;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid rgba(255, 255, 255, 0.45);
+        flex-shrink: 0;
+      }
+
+      .auth-user-name {
+        max-width: 130px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .signout-btn {
+        background-color: rgba(255, 255, 255, 0.16);
+        color: #ffffff;
+        border-color: rgba(255, 255, 255, 0.36);
+      }
+
+      .signout-btn:hover {
+        background-color: rgba(255, 255, 255, 0.28);
+        color: #ffffff;
+      }
+
+      @media (max-width: 900px) {
+        .auth-shell {
+          grid-template-columns: 1fr;
+          gap: 28px;
+          margin: 24px auto;
+        }
+        .auth-user-name {
+          display: none;
+        }
+      }
+
+      @media print {
+        #authGate,
+        .auth-user-pill,
+        #signOutBtn {
+          display: none !important;
+        }
+      }
     </style>
   </head>
   <body>
+    <!-- Google Sign-In Gate -->
+    <section class="auth-gate" id="authGate" aria-label="Sign in to AttritionLens">
+      <div class="auth-topbar">
+        <span class="auth-brand">AttritionLens</span>
+        <button type="button" class="auth-theme-btn" id="authThemeToggle" aria-label="Toggle light or dark theme" title="Toggle light/dark theme">🌙</button>
+      </div>
+
+      <div class="auth-shell">
+        <div class="auth-intro">
+          <span class="auth-kicker">HR Attrition Story Desk · Workforce Analytics</span>
+          <h1 class="auth-headline">Sign in to enter the AttritionLens desk</h1>
+          <p class="auth-lead">
+            Explore workforce attrition across departments, levels, and locations, inspect exit drivers with interactive charts, and generate an executive retention story in seconds.
+          </p>
+          <ul class="auth-highlights">
+            <li><strong>1,200+ Workforce Records</strong> <span>· Built-in FY 2025–26 dataset plus Excel/CSV upload validation</span></li>
+            <li><strong>Interactive Diagnostics</strong> <span>· Multi-filter cohort slicing, KPI snapshots, and 4 Chart.js views</span></li>
+            <li><strong>Executive Story &amp; Exports</strong> <span>· Rule-based insights, CSV download, and print-ready PDF brief</span></li>
+          </ul>
+        </div>
+
+        <div class="auth-card">
+          <div>
+            <h2 class="auth-card-title">Welcome back</h2>
+            <p class="auth-card-sub">Use your Google account to unlock the dashboard.</p>
+          </div>
+
+          <div class="auth-checking" id="authChecking">
+            <span class="auth-spinner" aria-hidden="true"></span>
+            <span>Checking your session...</span>
+          </div>
+
+          <div id="authSignInBox" hidden>
+            <button type="button" class="google-btn" id="googleLoginBtn">
+              <span class="btn-spinner" aria-hidden="true"></span>
+              <svg class="google-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+                <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"/>
+                <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z"/>
+                <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z"/>
+                <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z"/>
+              </svg>
+              <span id="googleBtnLabel">Continue with Google</span>
+            </button>
+          </div>
+
+          <div class="auth-error" id="authErrorBox" role="alert" hidden></div>
+
+          <p class="auth-note">
+            Authentication is handled securely via Google Sign-In. Your uploaded HR CSV/Excel files continue to stay inside your browser.
+          </p>
+        </div>
+      </div>
+
+      <footer class="auth-footer">
+        <span>AttritionLens: HR Attrition Story Desk</span>
+        <span>Protected access · Sign in with Google to continue</span>
+      </footer>
+    </section>
+
+    <div id="appShell" hidden>
     <header class="topbar">
       <div class="topbar-inner">
         <a href="#top" class="brand">AttritionLens</a>
@@ -1474,6 +1876,12 @@
           <a href="#story">Story Desk</a>
         </nav>
         <div class="topbar-actions">
+          <span class="auth-user-pill no-print" id="authUserPill">
+            <img class="auth-avatar" id="authUserAvatar" referrerpolicy="no-referrer" alt="" hidden />
+            <span class="auth-avatar-fallback" id="authUserFallback" aria-hidden="true">U</span>
+            <span class="auth-user-name" id="authUserName">Signed in</span>
+          </span>
+          <button type="button" class="btn signout-btn no-print" id="signOutBtn">Sign out</button>
           <button type="button" class="btn theme-toggle-btn no-print" id="themeToggleBtn" aria-label="Toggle light or dark theme" title="Toggle light/dark theme">🌙</button>
           <button type="button" class="btn btn-secondary mobile-filter-btn" id="mobileFilterBtn" aria-expanded="false" aria-controls="filterPanel">
             Filters <span id="mobileFilterCount"></span>
@@ -1739,6 +2147,7 @@
       <span>AttritionLens: HR Attrition Story Desk · Client-side analytics (no data leaves your browser)</span>
       <span id="footerStats">1,200 rows loaded</span>
     </footer>
+    </div>
 
     <script>
       (function () {
@@ -3392,7 +3801,15 @@
         triggerSkeletonShimmer(600);
         updateDashboard();
         updateScrollUI();
+
+        window.addEventListener("attritionlens:unlocked", () => {
+          state.theme = document.documentElement.classList.contains("dark") ? "dark" : "light";
+          triggerSkeletonShimmer(600);
+          updateDashboard();
+          updateScrollUI();
+        });
       })();
     </script>
+    <script type="module" src="/src/authGate.ts"></script>
   </body>
 </html>
