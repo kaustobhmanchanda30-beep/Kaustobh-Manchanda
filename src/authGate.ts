@@ -149,9 +149,18 @@ function updateUserBadge(user: User): void {
   }
 }
 
+function setCheckingVisible(visible: boolean): void {
+  if (!authChecking) return;
+  authChecking.hidden = !visible;
+  authChecking.style.display = visible ? 'flex' : 'none';
+}
+
 function showLoggedOutView(): void {
-  if (authChecking) authChecking.hidden = true;
-  if (authSignInBox) authSignInBox.hidden = false;
+  setCheckingVisible(false);
+  if (authSignInBox) {
+    authSignInBox.hidden = false;
+    authSignInBox.style.display = 'block';
+  }
   if (authGate) authGate.hidden = false;
   if (appShell) appShell.hidden = true;
   document.body.classList.remove('is-authenticated');
@@ -159,7 +168,7 @@ function showLoggedOutView(): void {
 
 function showAuthenticatedView(user: User): void {
   updateUserBadge(user);
-  if (authChecking) authChecking.hidden = true;
+  setCheckingVisible(false);
   if (authGate) authGate.hidden = true;
   if (appShell) appShell.hidden = false;
   document.body.classList.add('is-authenticated');
@@ -200,18 +209,37 @@ if (authThemeToggle && mainThemeToggle) {
   });
 }
 
-onAuthStateChanged(auth, (user) => {
-  if (mainThemeToggle && authThemeToggle) {
-    const isDark = document.documentElement.classList.contains('dark');
-    authThemeToggle.textContent = isDark ? '☀️' : '🌙';
-  }
-  if (!user) {
+let authResolved = false;
+const authCheckFallbackTimer = window.setTimeout(() => {
+  if (!authResolved) {
     showLoggedOutView();
-    return;
   }
-  setAuthError(null);
-  showAuthenticatedView(user);
-  void syncUserProfile(user).catch((err) => {
-    console.error('Profile sync error:', err);
-  });
-});
+}, 1200);
+
+onAuthStateChanged(
+  auth,
+  (user) => {
+    authResolved = true;
+    window.clearTimeout(authCheckFallbackTimer);
+    if (mainThemeToggle && authThemeToggle) {
+      const isDark = document.documentElement.classList.contains('dark');
+      authThemeToggle.textContent = isDark ? '☀️' : '🌙';
+    }
+    if (!user) {
+      showLoggedOutView();
+      return;
+    }
+    setAuthError(null);
+    showAuthenticatedView(user);
+    void syncUserProfile(user).catch((err) => {
+      console.error('Profile sync error:', err);
+    });
+  },
+  (err) => {
+    authResolved = true;
+    window.clearTimeout(authCheckFallbackTimer);
+    showLoggedOutView();
+    setAuthError(getFriendlyAuthError(err));
+  },
+);
+
