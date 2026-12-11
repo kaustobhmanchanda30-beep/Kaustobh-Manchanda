@@ -1,0 +1,6 @@
+{
+  "name": "AttritionLens: HR Attrition Story Desk",
+  "description": "Single-file HR attrition analytics dashboard with embedded 1,200-row workforce data, Excel/CSV upload, dynamic Chart.js visuals, and rule-based executive retention story.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
